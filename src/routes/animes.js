@@ -9,4 +9,10 @@ router.post(
     animesController.createAnime
 );
 
+router.get(
+    '/animes',
+    middlewareToken.authToken,
+    animesController.getAnimes
+)
+
 module.exports = router;

@@ -41,6 +41,18 @@ async function login(req, res){
     }
 }
 
+function profile(req, res){
+    const user = req.user;
+
+    return res.send({
+        id: user.id,
+        name: user.name,
+        email: user.email,
+        role: user.role
+    })
+}
+
 module.exports = {
-    login
+    login,
+    profile
 }
