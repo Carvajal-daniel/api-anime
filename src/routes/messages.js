@@ -11,4 +11,10 @@ router.post(
     controllerMessages.createMessage
 )
 
+router.get(
+    "/messages/:groupId",
+    middlewareToken.authToken,
+    controllerMessages.getMessages
+)
+
 module.exports = router;
